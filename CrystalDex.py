@@ -349,7 +349,7 @@ class CrystalDex_main:
     obtained from the user in various tkinter frames or variables involved in window management for the GUI or for the microscope application."""
     def __init__(self):
         self.crystal_size = [0,0]
-        self.pixel_to_size = 2000/867 #2 millimeter or 2000 microns per 867 pixels at 100% magnification (ie. a picture size of 1280x960pixels on the screen)
+        self.pixel_to_size = 2000/1045 #2 millimeter or 2000 microns per 1045 pixels at 100% magnification (ie. a picture size of 1280x960pixels on the screen)
 
         #Tkinter initializations
         root=tk.Tk()
