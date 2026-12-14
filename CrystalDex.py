@@ -987,12 +987,12 @@ class CrystalDex_main:
                 return
 
         def get_condition():
-            print(f'tray_id: {self.tray_id}')
+            print(f'Getting condition from tray {self.tray_id}, well {well_row.get()}{well_column.get()}')
             conn = connect_to_db()
             cur = conn.cursor()
             crystal_screen = get_crystal_screen(self.tray_id)
             condition_number = get_condition_number(well_row.get(),int(well_column.get()))
-            print(f'condition_number: {well_row.get(),well_column.get(),condition_number}')
+            #print(f'condition_number: {well_row.get(),well_column.get(),condition_number}')
             cur.execute("""SELECT condition FROM conditions WHERE crystal_screen_id = ? AND condition_number = ?""",(crystal_screen,condition_number))
             condition_args = cur.fetchone()
             conn.close()
@@ -1064,6 +1064,7 @@ class CrystalDex_main:
             
     def take_picture(self,row,column,subwell,condition,minor_axis,major_axis,number_of_crystals,shape,possible_salt_crystals,precipitation,microcrystals,glassy_protein_or_artifacts,harvester,run,vial,date_snapped,notes, method):
         """This is the pride and jewel of CrystalDex, which allows users to take a picture, name it, and upload it all at once without any extra hassle."""
+        print(f'Imaging {row}{column}{subwell}, {condition} at time: {date_snapped}')
         if "" not in [row,subwell,condition] and column!=0:
             pass
         else:
@@ -1074,10 +1075,14 @@ class CrystalDex_main:
                 messagebox.showerror(title='No crystal measurement',message="You haven't measured your crystal, silly! Try again.")
                 return
         image_title = f'{self.tray_id}_{row}{column}_{subwell}_{date_snapped}'
+        print(f'Maximizing SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')
         self.SeBaView_wrapper.maximize()
+        print(f'Setting focus on SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')        
         self.SeBaView_wrapper.set_focus()
+        print(f'Clicking save button on SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')
         safe_click(self.SeBaView_wrapper,(55,70))
         time.sleep(2)
+        print(f'Clicking desktop button on SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')
         safe_click(self.SeBaView_wrapper,(750,450))#This is supposed to access the Desktop tk.Button to save the photos.
         time.sleep(1)
         desktop_files = [f for f in os.listdir(desktop) if os.path.isfile(os.path.join(desktop, f))]
