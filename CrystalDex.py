@@ -865,7 +865,7 @@ class CrystalDex_main:
         self.root.after_idle(self.refocus)
         self.enforce_position()
 
-        ensure_magnified_label = ttk.Label(crystal_frame,text="MAKE SURE the microscope is fully\nmagnified before taking any pictures.\nALSO ENSURE that the SeBaView\n camera is at 80% magnification.")
+        ensure_magnified_label = ttk.Label(crystal_frame,text="MAKE SURE the microscope is fully\nmagnified before taking any pictures.\nALSO ENSURE that the SeBaView\n camera is at 100% magnification.")
         ensure_magnified_label.grid(column=1,row=1)
 
         well_row = tk.StringVar()
