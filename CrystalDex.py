@@ -57,7 +57,7 @@ os.makedirs(crystal_pictures,exist_ok=True)
 server_library = os.path.join(server_dir,"CrystalDex_Library.xlsx")
 temp_library = os.path.join(script_dir,"CrystalDex_Library.xlsx")
 run_sheet = os.path.join(server_dir,"Run.xlsx")
-desktop = os.path.expanduser("~/Desktop")
+desktop = os.path.join("C:\\", "Users", "Public", "CrystalDex")
 
 """DATABASE MANAGEMENT FUNCTIONS"""
 
@@ -1074,7 +1074,8 @@ class CrystalDex_main:
             if self.crystal_size[1] == 0:
                 messagebox.showerror(title='No crystal measurement',message="You haven't measured your crystal, silly! Try again.")
                 return
-        image_title = f'{self.tray_id}_{row}{column}_{subwell}_{date_snapped}'
+        #In the future, request for the user to select a save location.
+        image_title = f'C:\\Users\\Public\\CrystalDex\\{self.tray_id}_{row}{column}_{subwell}_{date_snapped}'
         print(f'Maximizing SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')
         self.SeBaView_wrapper.maximize()
         print(f'Setting focus on SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')        
@@ -1082,9 +1083,9 @@ class CrystalDex_main:
         print(f'Clicking save button on SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')
         safe_click(self.SeBaView_wrapper,(55,70))
         time.sleep(2)
-        print(f'Clicking desktop button on SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')
-        safe_click(self.SeBaView_wrapper,(750,450))#This is supposed to access the Desktop tk.Button to save the photos.
-        time.sleep(1)
+        #print(f'Clicking desktop button on SeBaView_wrapper at: {datetime.now().strftime("%H:%M:%S")}')
+        #safe_click(self.SeBaView_wrapper,(750,450))#This is supposed to access the Desktop tk.Button to save the photos.
+        #time.sleep(1)
         desktop_files = [f for f in os.listdir(desktop) if os.path.isfile(os.path.join(desktop, f))]
         prev_len_desktop_files = len(desktop_files)
         pywinauto.keyboard.send_keys(f"{image_title}{{ENTER}}") #Enter the image_title name into the save window
